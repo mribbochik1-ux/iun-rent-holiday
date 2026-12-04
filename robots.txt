@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://mribbochik1-ux.github.io/iun-rent-holiday/sitemap.xml
