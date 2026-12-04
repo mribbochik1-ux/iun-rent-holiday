@@ -1,4 +1,4 @@
-/* IUN Rent-Holiday — public pages: home, catalog, detail, map, favorites, bookings */
+/* IUN Rent-Holiday â€” public pages: home, catalog, detail, map, favorites, bookings */
 (function () {
   const IUN = (window.IUN = window.IUN || {});
   const { t, getLang } = IUN.i18n;
@@ -41,7 +41,7 @@
 
     return (
       '<header class="site-header" id="siteHeader"><div class="container header-inner">' +
-      '<a class="brand" data-link="#/" href="#/"><img class="brand-icon" src="logo-mark.svg" alt="" width="38" height="38"><span class="brand-mark">IUN</span><span class="brand-sub">RENT · HOLIDAY</span></a>' +
+      '<a class="brand" data-link="#/" href="#/"><img class="brand-icon" src="logo-mark.svg" alt="" width="38" height="38"><span class="brand-mark">IUN</span><span class="brand-sub">RENT Â· HOLIDAY</span></a>' +
       '<nav class="nav-desktop">' +
       link("#/catalog", t("navDachas"), "nav-link") +
       link("#/map", t("navMap"), "nav-link") +
@@ -120,7 +120,7 @@
   P.footer = function () {
     return (
       '<footer class="site-footer"><div class="container footer-grid">' +
-      '<div class="footer-brand"><a class="brand brand-light" data-link="#/" href="#/"><img class="brand-icon" src="logo-mark.svg" alt="" width="38" height="38"><span class="brand-mark">IUN</span><span class="brand-sub">RENT · HOLIDAY</span></a>' +
+      '<div class="footer-brand"><a class="brand brand-light" data-link="#/" href="#/"><img class="brand-icon" src="logo-mark.svg" alt="" width="38" height="38"><span class="brand-mark">IUN</span><span class="brand-sub">RENT Â· HOLIDAY</span></a>' +
       "<p>" +
       esc(t("footerTagline")) +
       '</p><div class="footer-social">' +
@@ -156,11 +156,11 @@
       ": " +
       esc(t("footerPrivacy")) +
       "</span></div>" +
-      "</div><div class=\"container footer-bottom\"><span>© 2026 IUN Rent-Holiday. " +
+      "</div><div class=\"container footer-bottom\"><span>Â© 2026 IUN Rent-Holiday. " +
       esc(t("footerRights")) +
       '</span><span>' +
       esc(t("demoMode")) +
-      " · " +
+      " Â· " +
       esc(t("brandTagline")) +
       "</span></div></footer>"
     );
@@ -475,7 +475,7 @@
       '"></div></div>' +
       '<div class="filter-group"><label class="filter-label">' +
       esc(t("catGuests")) +
-      '</label><div class="counter"><button data-action="guest-minus">?</button><strong id="guestCount">' +
+      '</label><div class="counter"><button data-action="guest-minus">âˆ’</button><strong id="guestCount">' +
       f.guests +
       '</strong><button data-action="guest-plus">+</button></div></div>' +
       '<div class="filter-group"><label class="filter-label">' +
@@ -611,7 +611,7 @@
           esc(name(popupD.name)) +
           "</strong><span>" +
           esc(regionOf(popupD)) +
-          " · " +
+          " Â· " +
           esc(S.money(popupD.price)) +
           '</span><button class="btn btn-burgundy btn-xs" data-link="#/dacha/' +
           popupD.id +
@@ -764,7 +764,7 @@
       calc.innerHTML =
         '<div><span>' +
         esc(t("detailPrice")) +
-        ' ? ' +
+        ' Ã— ' +
         s.nights +
         '</span><span>' +
         esc(S.money(s.price)) +
@@ -856,7 +856,7 @@
       (d.reviewsCount || reviews.length) +
       " " +
       esc(t("reviews")) +
-      ")</span><span>·</span><span>" +
+      ")</span><span>Â·</span><span>" +
       icon("users", 15) +
       esc(t("detailCapacity", { n: d.guests })) +
       "</span></div></div>" +
@@ -1074,7 +1074,7 @@
         '</h3><div class="booking-card-meta"><span>' +
         icon("calendar", 15) +
         S.dateShort(b.checkIn) +
-        " — " +
+        " â€” " +
         S.dateShort(b.checkOut) +
         '</span><span>' +
         icon("users", 15) +
