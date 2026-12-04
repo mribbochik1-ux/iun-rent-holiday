@@ -61,7 +61,7 @@
   function topBar() {
     return (
       '<header class="admin-top"><div class="container admin-top-inner">' +
-      '<a class="brand" href="index.html"><span class="brand-mark">IUN</span><span class="brand-sub">RENT · HOLIDAY</span></a>' +
+      '<a class="brand" href="index.html"><img class="brand-icon" src="logo-mark.svg" alt="" width="38" height="38"><span class="brand-mark">IUN</span><span class="brand-sub">RENT · HOLIDAY</span></a>' +
       '<div class="admin-top-actions">' +
       '<label class="lang-wrap">' + icon("globe", 16) +
       '<select id="adminLang" class="lang-select" aria-label="Language">' + langOptions() + "</select></label>" +
@@ -88,7 +88,7 @@
     shell();
     document.getElementById("main").innerHTML =
       '<section class="admin-auth"><div class="admin-auth-card">' +
-      '<div class="admin-auth-logo">IUN</div>' +
+      '<img class="admin-auth-logo" src="logo.svg" alt="IUN Rent-Holiday" width="60" height="60">' +
       '<div class="eyebrow">' + esc(t("adminLoginEyebrow")) + "</div>" +
       "<h1>" + esc(t("adminLoginTitle")) + "</h1>" +
       '<p class="muted">' + esc(t("adminLoginSubtitle")) + "</p>" +

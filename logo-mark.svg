@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="IUN Rent-Holiday">
+  <rect x="0.5" y="0.5" width="63" height="63" rx="14" fill="#6B1D2B" stroke="#A9815C" stroke-opacity="0.35"/>
+  <path d="M16 36 L32 24 L48 36" fill="none" stroke="#A9815C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="17" r="2.4" fill="#A9815C"/>
+  <line x1="26" y1="44" x2="38" y2="44" stroke="#A9815C" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

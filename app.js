@@ -396,6 +396,12 @@
   });
 
   S.load();
+  // Inside Telegram the Mini App remembers the phone number, so a returning
+  // customer is signed in without an SMS code.
+  if (IUN.tg && IUN.tg.active && IUN.tg.user && !S.state.currentUser && IUN.tg.phone) {
+    const res = S.login(IUN.tg.phone, IUN.tg.user.first_name || IUN.tg.user.username || "Mehmon");
+    if (res && res.blocked) S.logout();
+  }
   App.render();
   if (IUN.remote && IUN.remote.sync) {
     IUN.remote.sync().then((count) => {

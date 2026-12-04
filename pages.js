@@ -1,4 +1,4 @@
-ï»¿/* IUN Rent-Holiday â€” public pages: home, catalog, detail, map, favorites, bookings */
+/* IUN Rent-Holiday — public pages: home, catalog, detail, map, favorites, bookings */
 (function () {
   const IUN = (window.IUN = window.IUN || {});
   const { t, getLang } = IUN.i18n;
@@ -41,7 +41,7 @@
 
     return (
       '<header class="site-header" id="siteHeader"><div class="container header-inner">' +
-      '<a class="brand" data-link="#/" href="#/"><span class="brand-mark">IUN</span><span class="brand-sub">RENT Â· HOLIDAY</span></a>' +
+      '<a class="brand" data-link="#/" href="#/"><img class="brand-icon" src="logo-mark.svg" alt="" width="38" height="38"><span class="brand-mark">IUN</span><span class="brand-sub">RENT · HOLIDAY</span></a>' +
       '<nav class="nav-desktop">' +
       link("#/catalog", t("navDachas"), "nav-link") +
       link("#/map", t("navMap"), "nav-link") +
@@ -120,7 +120,7 @@
   P.footer = function () {
     return (
       '<footer class="site-footer"><div class="container footer-grid">' +
-      '<div class="footer-brand"><a class="brand brand-light" data-link="#/" href="#/"><span class="brand-mark">IUN</span><span class="brand-sub">RENT Â· HOLIDAY</span></a>' +
+      '<div class="footer-brand"><a class="brand brand-light" data-link="#/" href="#/"><img class="brand-icon" src="logo-mark.svg" alt="" width="38" height="38"><span class="brand-mark">IUN</span><span class="brand-sub">RENT · HOLIDAY</span></a>' +
       "<p>" +
       esc(t("footerTagline")) +
       '</p><div class="footer-social">' +
@@ -156,11 +156,11 @@
       ": " +
       esc(t("footerPrivacy")) +
       "</span></div>" +
-      "</div><div class=\"container footer-bottom\"><span>Â© 2026 IUN Rent-Holiday. " +
+      "</div><div class=\"container footer-bottom\"><span>© 2026 IUN Rent-Holiday. " +
       esc(t("footerRights")) +
       '</span><span>' +
       esc(t("demoMode")) +
-      " Â· " +
+      " · " +
       esc(t("brandTagline")) +
       "</span></div></footer>"
     );
@@ -475,7 +475,7 @@
       '"></div></div>' +
       '<div class="filter-group"><label class="filter-label">' +
       esc(t("catGuests")) +
-      '</label><div class="counter"><button data-action="guest-minus">âˆ’</button><strong id="guestCount">' +
+      '</label><div class="counter"><button data-action="guest-minus">?</button><strong id="guestCount">' +
       f.guests +
       '</strong><button data-action="guest-plus">+</button></div></div>' +
       '<div class="filter-group"><label class="filter-label">' +
@@ -611,7 +611,7 @@
           esc(name(popupD.name)) +
           "</strong><span>" +
           esc(regionOf(popupD)) +
-          " Â· " +
+          " · " +
           esc(S.money(popupD.price)) +
           '</span><button class="btn btn-burgundy btn-xs" data-link="#/dacha/' +
           popupD.id +
@@ -764,7 +764,7 @@
       calc.innerHTML =
         '<div><span>' +
         esc(t("detailPrice")) +
-        ' Ã— ' +
+        ' ? ' +
         s.nights +
         '</span><span>' +
         esc(S.money(s.price)) +
@@ -856,7 +856,7 @@
       (d.reviewsCount || reviews.length) +
       " " +
       esc(t("reviews")) +
-      ")</span><span>Â·</span><span>" +
+      ")</span><span>·</span><span>" +
       icon("users", 15) +
       esc(t("detailCapacity", { n: d.guests })) +
       "</span></div></div>" +
@@ -1074,7 +1074,7 @@
         '</h3><div class="booking-card-meta"><span>' +
         icon("calendar", 15) +
         S.dateShort(b.checkIn) +
-        " â€” " +
+        " — " +
         S.dateShort(b.checkOut) +
         '</span><span>' +
         icon("users", 15) +
@@ -1146,7 +1146,55 @@
   };
 
   /* ---------------- shared modals ---------------- */
+  function tgAuth(onSuccess) {
+    const tg = IUN.tg;
+    const tgName = (tg.user && (tg.user.first_name || tg.user.username)) || "";
+    const signIn = (phone, name) => {
+      const res = S.login(phone, name || tgName || "Mehmon");
+      if (res.blocked) return toast(t("admBlock"), "error");
+      if (tg.savePhone) tg.savePhone(phone);
+      closeModal();
+      toast(t("toastWelcome"));
+      if (onSuccess) onSuccess(res.user);
+      else IUN.app.render();
+    };
+
+    if (tg.phone) return signIn(tg.phone);
+
+    openModal(
+      '<div class="modal-head"><div class="modal-logo">IUN</div><h3>' +
+        esc(t("tgAuthTitle")) +
+        '</h3><p class="muted">' +
+        esc(t("tgAuthHint")) +
+        '</p></div><div class="modal-body"><form id="tgAuthForm"><label class="field">' +
+        esc(t("authName")) +
+        '<input class="input" id="tgName" placeholder="' +
+        esc(t("authNamePh")) +
+        '" value="' +
+        esc(tgName) +
+        '"></label><label class="field">' +
+        esc(t("authPhone")) +
+        '<input class="input" id="tgPhone" type="tel" placeholder="' +
+        esc(t("authPhonePh")) +
+        '" value="+998 "></label><button class="btn btn-burgundy btn-block" type="submit">' +
+        esc(t("tgContinue")) +
+        " " +
+        icon("arrowRight", 16) +
+        '</button><p class="modal-fine">' +
+        esc(t("authAgree")) +
+        "</p></form></div>"
+    );
+    document.getElementById("tgAuthForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const phone = document.getElementById("tgPhone").value.trim();
+      if (phone.replace(/\D/g, "").length < 12) return toast(t("authInvalidPhone"), "error");
+      const name = document.getElementById("tgName").value.trim();
+      signIn(phone, name);
+    });
+  }
+
   P.authModal = function (onSuccess) {
+    if (IUN.tg && IUN.tg.active) return tgAuth(onSuccess);
     const step1 = () => {
       openModal(
         '<div class="modal-head"><div class="modal-logo">IUN</div><h3>' +
