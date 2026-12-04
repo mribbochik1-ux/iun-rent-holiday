@@ -195,6 +195,9 @@
     authName: ["Ismingiz", "Ваше имя", "Your name"],
     authNamePh: ["Masalan, Aziz", "Например, Азиз", "E.g. Aziz"],
     authAgree: ["Davom etish orqali shartlarga roziman", "Продолжая, я принимаю условия", "By continuing I accept the terms"],
+    tgAuthTitle: ["Telegram orqali kirish", "Вход через Telegram", "Sign in with Telegram"],
+    tgAuthHint: ["Ism va telefon raqamingizni tasdiqlang — SMS kod kerak emas.", "Подтвердите имя и телефон — SMS-код не нужен.", "Confirm your name and phone — no SMS code needed."],
+    tgContinue: ["Davom etish", "Продолжить", "Continue"],
 
     /* ---------- bookings ---------- */
     bookTitle: ["Bronlarim", "Мои брони", "My bookings"],
