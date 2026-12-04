@@ -795,7 +795,7 @@
   P.detail = function (id) {
     const d = S.listingById(id);
     if (!d) return P.notFound();
-    const reviews = S.reviewsFor(id);
+    const reviews = d.reviews && d.reviews.length ? d.reviews : S.reviewsFor(id);
     const aiPlan = d.plan === "standard" || d.plan === "premium";
     const imgs = d.images || [];
     const videos = listingMedia(d).filter((m) => m.type === "video");
@@ -917,9 +917,9 @@
             .map(
               (r) =>
                 '<div class="review"><div class="review-avatar">' +
-                esc(r.author.charAt(0).toUpperCase()) +
+                esc((r.author || "Mehmon").charAt(0).toUpperCase()) +
                 '</div><div class="review-body"><div class="review-top"><strong>' +
-                esc(r.author) +
+                esc(r.author || "Mehmon") +
                 "</strong><span>" +
                 S.date(r.date) +
                 "</span></div>" +
@@ -930,7 +930,7 @@
             )
             .join("")
         : '<p class="muted">' +
-          esc(t("bookNoTitle")) +
+          esc(t("reviewNoReviews")) +
           "</p>") +
       "</div></section>" +
       '<section class="detail-section host-card"><div class="host-avatar">' +
@@ -1305,12 +1305,32 @@
   };
 
   P.reviewModal = function (dachaId) {
+    const d = S.listingById(dachaId);
+    if (!d) return;
+    const savedPhone = (IUN.tg && IUN.tg.phone) || (S.state.currentUser && S.state.currentUser.phone) || "";
+    const reviewError = (e) => {
+      const msg = String(e && e.message ? e.message : "").toUpperCase();
+      if (msg.includes("REVIEW_EXISTS")) return t("reviewErrExists");
+      if (msg.includes("STAY_NOT_FINISHED")) return t("reviewErrNotFinished");
+      if (msg.includes("BOOKING_CANCELLED")) return t("reviewErrCancelled");
+      if (msg.includes("BOOKING_NOT_FOUND")) return t("reviewErrBooking");
+      if (msg.includes("PHONE_MISMATCH")) return t("reviewErrPhone");
+      return t("reviewErrGeneric");
+    };
     openModal(
       '<div class="modal-head"><h3>' +
       esc(t("detailWriteReview")) +
       '</h3><p class="muted">' +
-      esc(name(S.listingById(dachaId).name)) +
-      '</p></div><div class="modal-body"><form id="reviewForm"><label class="field">' +
+      esc(name(d.name)) +
+      '</p></div><div class="modal-body"><form id="reviewForm"><p class="modal-fine">' +
+      esc(t("reviewOnlyGuests")) +
+      '</p><label class="field">' +
+      esc(t("reviewRefLabel")) +
+      '<input class="input" id="reviewRef" placeholder="IUN-123456" autocomplete="off" required></label><label class="field">' +
+      esc(t("reviewPhoneLabel")) +
+      '<input class="input" id="reviewPhone" type="tel" placeholder="+998 90 123 45 67" value="' +
+      esc(savedPhone) +
+      '" required></label><label class="field">' +
       esc(t("detailYourRating")) +
       '<select id="reviewRating" class="input">' +
       [5, 4, 3, 2, 1].map((n) => '<option value="' + n + '">' + n + " " + icon("star", 12) + "</option>").join("") +
@@ -1320,19 +1340,52 @@
       esc(t("detailSendReview")) +
       "</button></form></div>"
     );
-    document.getElementById("reviewForm").addEventListener("submit", (e) => {
+    document.getElementById("reviewForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const reference = document.getElementById("reviewRef").value.trim();
+      const phone = document.getElementById("reviewPhone").value.trim();
+      const rating = Number(document.getElementById("reviewRating").value);
+      const text = document.getElementById("reviewText").value.trim();
+      if (!reference) return toast(t("reviewErrBooking"), "error");
+      if (phone.replace(/\D/g, "").length < 9) return toast(t("authInvalidPhone"), "error");
+      if (text.length < 5) return toast(t("reviewErrShort"), "error");
+
+      const done = () => {
+        closeModal();
+        toast(t("toastReviewed"));
+        if (IUN.remote && IUN.remote.sync) {
+          IUN.remote.sync().then(() => IUN.app.render());
+        } else {
+          IUN.app.render();
+        }
+      };
+
+      if (IUN.remote && IUN.remote.createReview && d.remote) {
+        const btn = document.querySelector("#reviewForm button[type=submit]");
+        if (btn) btn.disabled = true;
+        try {
+          await IUN.remote.createReview({ reference: reference, phone: phone, rating: rating, text: text });
+          done();
+        } catch (err) {
+          if (btn) btn.disabled = false;
+          toast(reviewError(err), "error");
+        }
+        return;
+      }
+
+      // Demo fallback (non-Supabase listings only).
       if (!S.state.currentUser) {
         closeModal();
         return P.authModal(() => P.reviewModal(dachaId));
       }
-      const text = document.getElementById("reviewText").value.trim();
-      if (!text) return;
-      const d = S.listingById(dachaId);
-      S.addReview({ dacha: dachaId, dachaName: name(d.name), author: S.state.currentUser.name, rating: Number(document.getElementById("reviewRating").value), text: IUN.data.L(text, text, text) });
-      closeModal();
-      toast(t("toastReviewed"));
-      IUN.app.render();
+      S.addReview({
+        dacha: dachaId,
+        dachaName: name(d.name),
+        author: S.state.currentUser.name,
+        rating: rating,
+        text: IUN.data.L(text, text, text),
+      });
+      done();
     });
   };
 

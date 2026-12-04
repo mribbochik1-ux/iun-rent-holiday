@@ -130,11 +130,14 @@
     if (!S) return 0;
 
     try {
-      const [dachas, links, owners, busy] = await Promise.all([
+      const [dachas, links, owners, busy, reviews] = await Promise.all([
         get("dachas?select=*&status=eq.approved&order=featured.desc,created_at.desc"),
         get("dacha_amenities?select=dacha_id,amenity_id"),
         get("public_owners?select=id,name"),
         rpc("busy_ranges").catch(() => []),
+        get("public_reviews?select=dacha_id,rating,text,author_name,created_at&order=created_at.desc&limit=300").catch(
+          () => []
+        ),
       ]);
 
       const amenitiesByDacha = {};
@@ -163,6 +166,16 @@
         if (busyByDacha[row.id]) {
           item.blocked = Array.from(new Set(item.blocked.concat(busyByDacha[row.id])));
         }
+        item.reviews = (reviews || [])
+          .filter((r) => r.dacha_id === row.id)
+          .map((r) => ({
+            id: r.id,
+            author: r.author_name || "Mehmon",
+            rating: Number(r.rating) || 5,
+            text: r.text || "",
+            date: String(r.created_at || "").slice(0, 10),
+            remote: true,
+          }));
         return item;
       });
 
@@ -192,6 +205,16 @@
 
   async function cancelBooking(reference, phone) {
     return rpc("cancel_booking", { p_reference: reference, p_phone: phone || "" });
+  }
+
+  async function createReview(input) {
+    const data = await rpc("create_review", {
+      p_reference: input.reference,
+      p_phone: input.phone || "",
+      p_rating: input.rating,
+      p_text: input.text || "",
+    });
+    return data || {};
   }
 
   /* ---------------- admin ---------------- */
@@ -227,6 +250,7 @@
     sync: sync,
     createBooking: createBooking,
     cancelBooking: cancelBooking,
+    createReview: createReview,
     adminLogin: adminLogin,
     adminListings: adminListings,
     adminSetStatus: adminSetStatus,
