@@ -21,8 +21,7 @@
     <link rel="preload" href="font-manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="font-manrope-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="font-playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="hero-1000.webp" as="image" imagesrcset="hero-640.webp 640w, hero-1000.webp 1000w, hero-1360.webp 1360w, hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high" />
-    <script src="telegram-web-app.js" defer></script>
+    <link rel="preload" href="hero-1000.webp" as="image" imagesrcset="hero-640.webp 640w, hero-800.webp 800w, hero-1000.webp 1000w, hero-1360.webp 1360w, hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high" />
     <link rel="stylesheet" href="fonts.css" />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -32,7 +31,7 @@
       <!-- Static hero shell: paints the LCP image before any JS runs. -->
       <section class="hero" id="bootHero">
         <div class="hero-bg">
-          <img class="hero-img" src="hero-1000.webp" srcset="hero-640.webp 640w, hero-1000.webp 1000w, hero-1360.webp 1360w, hero-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="" loading="eager" fetchpriority="high" decoding="async" />
+          <img class="hero-img" src="hero-1000.webp" srcset="hero-640.webp 640w, hero-800.webp 800w, hero-1000.webp 1000w, hero-1360.webp 1360w, hero-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="" loading="eager" fetchpriority="high" decoding="async" />
         </div>
         <div class="hero-overlay"></div>
         <div class="container hero-content" id="bootHeroContent"></div>
@@ -42,16 +41,6 @@
     <div id="modal-root"></div>
     <div id="toast-root"></div>
     <noscript>IUN Rent-Holiday saytini ko‘rish uchun JavaScriptni yoqing.</noscript>
-    <script src="i18n.js" defer></script>
-    <script src="data.js" defer></script>
-    <script src="config.js" defer></script>
-    <script src="telegram.js" defer></script>
-    <script src="analytics.js" defer></script>
-    <script src="store.js" defer></script>
-    <script src="remote.js" defer></script>
-    <script src="ui.js" defer></script>
-    <script src="pages.js" defer></script>
-    <script src="panels.js" defer></script>
-    <script src="app.js" defer></script>
+    <script src="app.bundle.js" defer></script>
   </body>
 </html>
